@@ -17,6 +17,10 @@ return new class extends Migration
             $table->string('description',255);
             $table->float('price');
             $table->integer('stock');
+            $table->integer('category_id');
+            $table->foreign('category_id')
+                ->references('id')
+                ->on('categories');
             $table->timestamps();
         });
     }

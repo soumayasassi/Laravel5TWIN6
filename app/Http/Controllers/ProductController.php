@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Catalogue;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -27,7 +29,9 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('products.create');
+        $categories = Category::all();
+        $catalogues = Catalogue::all();
+        return view('products.create', compact('categories' , 'catalogues'));
     }
 
     /**
@@ -38,9 +42,15 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+$request->validate([
+    'name' => ['required' , 'min:2' , 'max:20'],
+    'description' => ['required', 'max:100'],
+    'price' => ['required','numeric'],
+    'stock' => ['required','numeric'],
+]);
 
-        Product::create($request->all());
-
+       $product =  Product::create($request->all());
+$product->catalogues()->attach($request->cats) ;
         return redirect()->route('products.index');
 
     }

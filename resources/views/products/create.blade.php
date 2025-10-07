@@ -1,21 +1,23 @@
 @extends('layout')
 
 @section('content')
-    <div class="card">
 
-        @if($errors->any)
-            <div class="alert alert-danger">
+
+    <div class="card">
+        @if($errors->any())
+
+            <div>
 
                 <ul>
+                    @foreach($errors->all() as $error )
+                    <li>{{$error}}</li>
 
-                    @foreach($errors->all() as $error)
-
-                        <li> {{$error}}</li>
                     @endforeach
                 </ul>
-            </div>
 
+            </div>
         @endif
+
         <header class="card-header">
             <p class="card-header-title">Création d'un produit</p>
         </header>
@@ -27,6 +29,13 @@
                         <label class="label">Nom</label>
                         <div class="control">
                             <input type="text" name="name">
+                        </div>
+                        <div>
+
+                            @error('name')
+                            {{ $message}}
+                            @enderror
+
                         </div>
 
                     </div>
@@ -52,6 +61,30 @@
                         <div class="control">
                             <input type="number" name="stock">
                         </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Categories</label>
+                       <select name="category_id">
+                           @foreach($categories as $category)
+                               <option  value="{{$category->id}}"> {{$category->name}}</option>
+
+                           @endforeach
+
+                       </select>
+
+                    </div>
+                    <div class="field">
+
+                        <label class="label">Catalogues</label>
+                        <select name="cats[]" multiple>
+                            @foreach($catalogues as $catalogue)
+                                <option  value="{{$catalogue->id}}"> {{$catalogue->name}}</option>
+
+                            @endforeach
+
+                        </select>
 
                     </div>
 
