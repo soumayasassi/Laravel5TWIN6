@@ -3,24 +3,23 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Product;
+use App\Models\Category;
+use App\Models\Catalogue;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Product>
- */
 class ProductFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
-    public function definition(): array
+    protected $model = Product::class;
+
+    public function definition()
     {
         return [
-            'name' => $this->faker->name(20),
+            'name' => $this->faker->words(3, true), // 3 mots aléatoires
             'description' => $this->faker->text(),
-            'price' => $this->faker->randomNumber(3),
-            'stock' => $this->faker->randomNumber(3),
+            'price' => $this->faker->randomFloat(2, 10, 500), // prix entre 10 et 500
+            'stock' => $this->faker->numberBetween(0, 100),
+            'category_id' => Category::factory(), // random category
+
         ];
     }
 }
